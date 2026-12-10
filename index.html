@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+        <meta name="theme-color" content="#6545b8">
+        <title>Coding Lab VII · Ujian Akhir Semester</title>
+        <style>
+            :root {
+                --violet: #6545b8;
+                --ink: #282039;
+                --muted: #706780;
+                --line: #e4dcec;
+                --paper: #fff;
+                --bg: #f6f3fa;
+                --green: #237354;
+                --amber: #895016
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            body {
+                margin: 0;
+                font: 16px/1.55 system-ui,sans-serif;
+                background: linear-gradient(135deg,#ede7fa,#f8f5fb 55%,#fff0dd);
+                color: var(--ink);
+                min-height: 100dvh
+            }
+
+            button,input,textarea,select {
+                font: inherit
+            }
+
+            button {
+                cursor: pointer;
+                min-height: 46px;
+                border: 0;
+                border-radius: 12px;
+                padding: 12px 18px;
+                background: var(--violet);
+                color: #fff;
+                font-weight: 700
+            }
+
+            button.secondary {
+                background: #ede6fa;
+                color: #503497
+            }
+
+            button:disabled {
+                opacity: .5;
+                cursor: not-allowed
+            }
+
+            button:focus-visible,input:focus-visible,textarea:focus-visible {
+                outline: 3px solid #bca5f4;
+                outline-offset: 2px
+            }
+
+            [hidden] {
+                display: none!important
+            }
+
+            header {
+                max-width: 760px;
+                margin: auto;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 20px 18px 12px
+            }
+
+            .logo {
+                width: 46px;
+                height: 46px;
+                display: grid;
+                place-items: center;
+                background: var(--violet);
+                color: white;
+                border-radius: 15px;
+                font: bold 20px monospace;
+                box-shadow: 0 6px 16px #6545b82a
+            }
+
+            .brand {
+                font-weight: 800;
+                font-size: 20px;
+                line-height: 1.2
+            }
+
+            .small,small {
+                font-size: 12px;
+                color: var(--muted)
+            }
+
+            .save {
+                margin-left: auto;
+                font-size: 11px;
+                color: var(--green);
+                text-align: right;
+                max-width: 100px
+            }
+
+            main {
+                max-width: 760px;
+                margin: auto;
+                padding: 8px 16px 32px
+            }
+
+            .panel {
+                background: #fff;
+                border: 1px solid var(--line);
+                border-radius: 20px;
+                padding: 20px;
+                margin-bottom: 13px;
+                box-shadow: 0 8px 28px #4a31680a
+            }
+
+            .eyebrow {
+                color: var(--violet);
+                font-size: 11px;
+                letter-spacing: 1.5px;
+                font-weight: 800;
+                text-transform: uppercase
+            }
+
+            h1,h2,p {
+                margin: 0 0 12px
+            }
+
+            h1 {
+                font-size: 28px;
+                line-height: 1.2
+            }
+
+            h2 {
+                font-size: 20px;
+                line-height: 1.4
+            }
+
+            .field {
+                display: block;
+                margin: 14px 0;
+                font-weight: 650
+            }
+
+            input[type=text],textarea {
+                display: block;
+                width: 100%;
+                margin-top: 6px;
+                border: 1px solid #dcd3e9;
+                border-radius: 12px;
+                padding: 13px;
+                background: #fcfbfe;
+                color: var(--ink);
+                font-size: 16px
+            }
+
+            textarea {
+                min-height: 180px;
+                resize: vertical;
+                line-height: 1.6
+            }
+
+            .notice {
+                background: #fff1de;
+                border: 1px solid #f3dab8;
+                color: #77461d;
+                padding: 13px;
+                border-radius: 12px;
+                font-size: 13px;
+                margin: 12px 0
+            }
+
+            .check {
+                display: flex;
+                gap: 10px;
+                align-items: flex-start;
+                font-size: 14px;
+                margin: 15px 0
+            }
+
+            .check input {
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0
+            }
+
+            .wide {
+                width: 100%
+            }
+
+            .row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                flex-wrap: wrap
+            }
+
+            .tag {
+                font-size: 12px;
+                font-weight: 700;
+                background: #eee7fa;
+                color: #59369f;
+                padding: 5px 10px;
+                border-radius: 20px
+            }
+
+            .progress {
+                height: 7px;
+                background: #e9e1f2;
+                border-radius: 99px;
+                overflow: hidden;
+                margin: 12px 0
+            }
+
+            .progress div {
+                background: var(--violet);
+                height: 100%;
+                width: 0;
+                transition: width .2s
+            }
+
+            .dots {
+                display: grid;
+                grid-template-columns: repeat(10,1fr);
+                gap: 5px
+            }
+
+            .dot {
+                min-height: 42px;
+                height: 42px;
+                padding: 0;
+                border: 1px solid transparent;
+                border-radius: 7px;
+                background: #f1edf5;
+                color: #9d93ac;
+                font-size: 11px;
+                font-weight: 700;
+                display: grid;
+                place-items: center
+            }
+
+            .dot.done {
+                background: #e4f3ea;
+                color: #237354
+            }
+
+            .dot.active {
+                background: var(--violet);
+                color: #fff;
+                border-color: #503497
+            }
+
+            .dot:focus-visible {
+                outline: 3px solid #bca5f4;
+                outline-offset: 2px
+            }
+
+            .navrow {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px
+            }
+
+            .navrow button {
+                padding: 10px 6px
+            }
+
+            .bottom .submitexam {
+                margin-top: 8px
+            }
+
+            .dots {
+                grid-template-columns: repeat(5,1fr)
+            }
+
+            .question {
+                background: linear-gradient(120deg,#fff,#fff8ec);
+                border-color: #eedfcf
+            }
+
+            .prompt {
+                font-size: clamp(18px,4.8vw,23px);
+                font-weight: 650;
+                line-height: 1.5;
+                overflow-wrap: anywhere
+            }
+
+            .choice {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: #faf8fe;
+                border: 1.5px solid var(--line);
+                padding: 14px;
+                border-radius: 14px;
+                min-height: 56px;
+                cursor: pointer;
+                margin: 9px 0
+            }
+
+            .choice.selected {
+                border-color: #7653c2;
+                background: #f0e8ff
+            }
+
+            .choice input {
+                accent-color: var(--violet);
+                width: 21px;
+                height: 21px;
+                flex-shrink: 0;
+                margin: 0
+            }
+
+            .letter {
+                font-size: 12px;
+                font-weight: 800;
+                color: #6545b8
+            }
+
+            .choice span:last-child {
+                overflow-wrap: anywhere
+            }
+
+            .gridbox {
+                display: flex;
+                gap: 14px;
+                flex-wrap: wrap;
+                margin: 12px 0;
+                align-items: flex-end
+            }
+
+            .matrix {
+                display: grid;
+                gap: 4px
+            }
+
+            .cell {
+                width: 27px;
+                height: 27px;
+                border: 1px solid #9e8bbd;
+                border-radius: 4px;
+                display: grid;
+                place-items: center;
+                font-weight: bold;
+                background: white
+            }
+
+            .filled {
+                background: #6545b8;
+                color: white
+            }
+
+            .stage {
+                font-size: 12px;
+                color: var(--muted);
+                text-align: center
+            }
+
+            .bottom {
+                position: sticky;
+                bottom: 0;
+                background: #f6f3faee;
+                backdrop-filter: blur(10px);
+                padding: 12px 0 max(12px,env(safe-area-inset-bottom));
+                z-index: 2
+            }
+
+            .center {
+                text-align: center
+            }
+
+            .big {
+                font-size: 36px;
+                font-weight: 800;
+                letter-spacing: -1px;
+                color: var(--violet)
+            }
+
+            dialog {
+                border: 1px solid var(--line);
+                border-radius: 20px;
+                padding: 24px;
+                width: min(92vw,450px);
+                color: var(--ink);
+                box-shadow: 0 18px 60px #22143355
+            }
+
+            dialog::backdrop {
+                background: #211836aa
+            }
+
+            #lock {
+                position: fixed;
+                inset: 0;
+                z-index: 20;
+                background: #e9e2f5;
+                display: grid;
+                place-items: center;
+                padding: 16px
+            }
+
+            #lock .panel {
+                max-width: 420px;
+                width: 100%
+            }
+
+            #toast {
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 30;
+                background: #282039;
+                color: #fff;
+                border-radius: 12px;
+                padding: 12px 16px;
+                width: min(92%,500px);
+                font-size: 13px;
+                box-shadow: 0 5px 25px #21183644
+            }
+
+            #exam,#finish {
+                user-select: none;
+                -webkit-user-select: none
+            }
+
+            textarea,input {
+                user-select: text;
+                -webkit-user-select: text
+            }
+
+            @media(max-width: 400px) {
+                .panel {
+                    padding:16px
+                }
+
+                .dots {
+                    grid-template-columns: repeat(5,1fr)
+                }
+
+                header {
+                    padding: 14px 16px 8px
+                }
+
+                .brand {
+                    font-size: 18px
+                }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                * {
+                    transition: none!important
+                }
+            }
+
+            .answergrid {
+                display: grid;
+                gap: 4px;
+                max-width: 520px;
+                margin: 12px auto;
+                align-items: stretch
+            }
+
+            .answergrid button {
+                min-width: 0;
+                min-height: 43px;
+                padding: 5px;
+                border: 1px solid #c9c9c9;
+                background: #f7f7f7;
+                color: #242424;
+                font: bold 16px monospace
+            }
+
+            .answergrid button.picked {
+                outline: 3px solid #242424;
+                outline-offset: -3px
+            }
+
+            .gridaxis {
+                display: grid;
+                place-items: center;
+                color: #706780;
+                font-size: 12px
+            }
+
+            .rangebox {
+                background: #eee7fa;
+                border-radius: 14px;
+                padding: 14px;
+                margin-bottom: 12px
+            }
+
+            .rangeline {
+                display: flex;
+                justify-content: space-between;
+                gap: 8px;
+                align-items: center;
+                font-size: 22px;
+                font-weight: 800;
+                color: #503497
+            }
+
+            .searchhistory {
+                max-height: 220px;
+                overflow: auto;
+                margin-top: 12px
+            }
+
+            .searchhistory p {
+                font-size: 13px;
+                padding: 8px;
+                border-bottom: 1px solid #e4dcec;
+                margin: 0
+            }
+
+            .searchok {
+                background: #e6f5ed;
+                color: #237354;
+                padding: 14px;
+                border-radius: 12px;
+                font-weight: 700
+            }
+
+            .guessrow {
+                display: flex;
+                gap: 8px;
+                align-items: end
+            }
+
+            .guessrow label {
+                flex: 1;
+                min-width: 0
+            }
+
+            .guessrow button {
+                flex-shrink: 0
+            }
+
+            .guessrow input {
+                margin-top: 5px
+            }
+
+            .field input {
+                font: inherit
+            }
+
+            .legendtext {
+                font-size: 13px;
+                color: #706780
+            }
+
+            @media(max-width: 360px) {
+                .answergrid {
+                    gap:3px
+                }
+
+                .answergrid button {
+                    min-height: 38px;
+                    font-size: 16px;
+                    padding: 3px
+                }
+
+                .guessrow button {
+                    padding: 10px
+                }
+            }
+
+            @media(max-width: 400px) {
+                .answergrid {
+                    gap:3px
+                }
+
+                .answergrid button {
+                    padding: 2px;
+                    font-size: 15px;
+                    min-height: 43px
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="logo">01</div>
+            <div>
+                <div class="brand">Coding Lab VII</div>
+                <div class="small">SMP PAB 5 Patumbak · Informatika</div>
+            </div>
+            <div id="saveStatus" class="save">Siap</div>
+        </header>
+        <main id="main">
+            <section id="login" class="panel">
+                <div class="eyebrow">Penilaian akhir semester · kelas VII</div>
+                <h1>Ujian akhir semester.</h1>
+                <p class="small">25 soal · isian singkat + tantangan interaktif · 100 poin</p>
+                <div class="notice" id="configNotice" hidden>Server belum diatur. Hubungi guru sebelum ujian resmi.</div>
+                <form id="form">
+                    <label class="field">
+                        Nama lengkap<input id="name" type="text" required maxlength="100" autocomplete="off" placeholder="Nama siswa">
+                    </label>
+                    <label class="field">
+                        Kelas<input id="cls" type="text" required maxlength="30" autocomplete="off" placeholder="Contoh: VII-1">
+                    </label>
+                    <div class="notice">
+                        <b>Aturan ujian</b>
+                        <br>Anda bebas memilih soal, melewati soal, dan memperbaiki jawaban hingga menekan Selesaikan ujian. Dilarang menyalin/menempel jawaban atau berpindah aplikasi. Gangguan teknis dicatat tanpa hukuman otomatis; kejadian latar belakang berulang tanpa indikasi teknis dapat mengunci ujian 3 menit. Laporan aktivitas dapat dilihat guru.
+                    </div>
+                    <label class="check">
+                        <input id="agree" type="checkbox" required>
+                        <span>Saya memahami aturan ujian.</span>
+                    </label>
+                    <button class="wide" type="submit">Mulai ujian →</button>
+                </form>
+            </section>
+            <section id="exam" hidden>
+                <div class="panel">
+                    <div class="row">
+                        <b id="who"></b>
+                        <span class="tag" id="qcount"></span>
+                    </div>
+                    <div class="progress">
+                        <div id="fill"></div>
+                    </div>
+                    <div class="row small">
+                        <span id="lockedCount"></span>
+                        <span id="elapsed"></span>
+                    </div>
+                    <div class="dots" id="dots" aria-label="Pilih nomor soal"></div>
+                    <p class="small" style="margin:8px 0 0">Hijau: terjawab · Ungu: soal aktif · Abu-abu: belum terjawab</p>
+                </div>
+                <div class="notice" id="offline" hidden>Koneksi offline terdeteksi. Lanjutkan ujian; jawaban tersimpan di perangkat. Jangan muat ulang.</div>
+                <div class="panel question">
+                    <div class="row">
+                        <span class="eyebrow" id="topic"></span>
+                        <span class="tag" id="points"></span>
+                    </div>
+                    <p class="small" id="typeLabel" style="margin-top:8px"></p>
+                    <div id="prompt" class="prompt"></div>
+                    <div id="figures" class="gridbox"></div>
+                </div>
+                <div class="panel">
+                    <div id="choices"></div>
+                    <label id="essayWrap" class="field" hidden>
+                        Jawaban Anda<input id="essay" type="text" maxlength="80" placeholder="Ketik jawaban" spellcheck="false" autocomplete="off" autocapitalize="off">
+                        <span id="chars" class="small"></span>
+                    </label>
+                </div>
+                <div class="small" id="examCloud"></div>
+                <p class="small">Mode pengawasan aktif · Jangan berpindah tab atau aplikasi.</p>
+                <div class="bottom">
+                    <div class="navrow">
+                        <button id="prev" class="secondary">← Sebelumnya</button>
+                        <button id="next">Selanjutnya →</button>
+                    </div>
+                    <button id="submitExam" class="wide secondary submitexam">Selesaikan ujian</button>
+                    <div class="center small" style="margin-top:6px">Jawaban dapat diperbaiki hingga ujian dikirim.</div>
+                </div>
+            </section>
+            <section id="finish" class="panel center" hidden>
+                <div class="eyebrow">Ujian selesai</div>
+                <h1>Terima kasih!</h1>
+                <p id="receipt"></p>
+                <div class="notice" id="finishCloud"></div>
+                <p class="small">Nilai otomatis dihitung di server dan dapat diperiksa ulang oleh guru. Nilai akhir tidak ditampilkan kepada siswa.</p>
+                <button id="backup" class="wide secondary">Unduh cadangan jawaban (.json)</button>
+                <button id="retry" class="wide secondary" style="margin-top:10px">Periksa antrean</button>
+                <button id="home" class="wide" style="margin-top:10px" disabled>Kembali ke login / tes baru</button>
+            </section>
+        </main>
+        <dialog id="confirm">
+            <div class="eyebrow">Konfirmasi akhir ujian</div>
+            <h2 id="confirmTitle"></h2>
+            <p>Semua jawaban akan disimpan dan dikunci. Setelah mengirim hasil ujian, Anda tidak dapat mengubah jawaban.</p>
+            <div id="blankNotice" class="notice" hidden>Masih ada soal yang belum dijawab.</div>
+            <div class="row">
+                <button class="secondary" id="cancel">Periksa kembali</button>
+                <button id="advance">Kirim hasil ujian</button>
+            </div>
+        </dialog>
+        <div id="lock" hidden>
+            <div class="panel center">
+                <div class="eyebrow">Mode pengawasan</div>
+                <h1>Ujian terkunci sementara</h1>
+                <p>Tab ujian berulang kali tidak terlihat cukup lama tanpa indikasi teknis.</p>
+                <div class="big" id="countdown">03:00</div>
+                <p class="small">Jawaban tetap tersimpan. Hubungi guru jika ada gangguan perangkat.</p>
+            </div>
+        </div>
+        <div id="toast" role="status" hidden></div>
+        <script>
+            const QUESTIONS = [{
+                "topic": "Bilangan biner",
+                "question": "Ubah bilangan biner 101101 menjadi bilangan desimal.",
+                "kind": "decimal",
+                "points": 4
+            }, {
+                "topic": "Bilangan biner",
+                "question": "Ubah bilangan biner 1101011 menjadi bilangan desimal.",
+                "kind": "decimal",
+                "points": 4
+            }, {
+                "topic": "Bilangan biner",
+                "question": "Ubah bilangan desimal 145 menjadi bilangan biner.",
+                "kind": "binary",
+                "points": 4
+            }, {
+                "topic": "Bilangan biner",
+                "question": "Ubah bilangan desimal 278 menjadi bilangan biner.",
+                "kind": "binary",
+                "points": 4
+            }, {
+                "topic": "Bilangan biner",
+                "question": "Hitung penjumlahan bilangan biner: 110101 + 10111. Tulis hasil dalam bilangan biner.",
+                "kind": "binary",
+                "points": 4
+            }, {
+                "topic": "Bilangan biner",
+                "question": "Hitung perkalian bilangan biner: 10010 × 10101. Tulis hasil dalam bilangan biner.",
+                "kind": "binary",
+                "points": 4
+            }, {
+                "topic": "Bilangan biner",
+                "question": "Berapakah bilangan biner tepat setelah 101111 jika nilainya bertambah satu? Tulis jawaban dalam biner.",
+                "kind": "binary",
+                "points": 4
+            }, {
+                "topic": "Bilangan biner",
+                "question": "Pada bilangan biner 1011010, berapa nilai tempat digit 1 paling kiri dalam desimal?",
+                "kind": "decimal",
+                "points": 4
+            }, {
+                "topic": "Caesar cipher",
+                "question": "Enkripsi kata TEKNOLOGI dengan Caesar cipher, geser maju 9 huruf. Setelah Z, kembali ke A.",
+                "kind": "word",
+                "points": 4
+            }, {
+                "topic": "Caesar cipher",
+                "question": "Enkripsi kata WAWASAN dengan Caesar cipher, geser maju 7 huruf. Setelah Z, kembali ke A.",
+                "kind": "word",
+                "points": 4
+            }, {
+                "topic": "Caesar cipher",
+                "question": "Dekripsi sandi OTLUXSGZOQG. Sandi dibuat dengan menggeser huruf maju 6 langkah. Tulis kata asli.",
+                "kind": "word",
+                "points": 4
+            }, {
+                "topic": "Caesar cipher",
+                "question": "Dekripsi sandi UYWZEDKCS. Sandi dibuat dengan menggeser huruf maju 10 langkah. Tulis kata asli.",
+                "kind": "word",
+                "points": 4
+            }, {
+                "topic": "Caesar cipher",
+                "question": "Enkripsi kata ALGORITMA dengan Caesar cipher, geser mundur 8 huruf. Sebelum A, kembali ke Z.",
+                "kind": "word",
+                "points": 4
+            }, {
+                "topic": "Pola bilangan",
+                "question": "Tentukan satu angka berikutnya pada pola: 3, 8, 15, 24, 35, …",
+                "kind": "decimal",
+                "points": 4
+            }, {
+                "topic": "Pola bilangan",
+                "question": "Tentukan satu angka berikutnya pada pola: 5, 15, 12, 36, 33, 99, …",
+                "kind": "decimal",
+                "points": 4
+            }, {
+                "topic": "Pola bilangan",
+                "question": "Tentukan satu angka berikutnya pada pola: 2, 9, 28, 65, 126, …",
+                "kind": "decimal",
+                "points": 4
+            }, {
+                "topic": "Pola bilangan",
+                "question": "Tentukan satu angka berikutnya pada pola: 4, 50, 8, 45, 16, 40, 32, …",
+                "kind": "decimal",
+                "points": 4
+            }, {
+                "topic": "Pola bilangan",
+                "question": "Tentukan satu angka berikutnya pada pola: 4, 7, 11, 18, 29, 47, …",
+                "kind": "decimal",
+                "points": 4
+            }, {
+                "topic": "Binary Search",
+                "question": "Temukan angka rahasia antara 1 dan 500 dengan Binary Search. Pada setiap langkah, tebak nilai tengah rentang yang tersisa (boleh dibulatkan ke bawah atau ke atas). Ikuti petunjuk hingga angka ditemukan.",
+                "kind": "search",
+                "points": 4,
+                "maximum": 500
+            }, {
+                "topic": "Binary Search",
+                "question": "Temukan angka rahasia antara 1 dan 1000 dengan Binary Search. Pada setiap langkah, tebak nilai tengah rentang yang tersisa (boleh dibulatkan ke bawah atau ke atas). Ikuti petunjuk hingga angka ditemukan.",
+                "kind": "search",
+                "points": 4,
+                "maximum": 1000
+            }, {
+                "topic": "Binary Search",
+                "question": "Temukan angka rahasia antara 1 dan 1500 dengan Binary Search. Pada setiap langkah, tebak nilai tengah rentang yang tersisa (boleh dibulatkan ke bawah atau ke atas). Ikuti petunjuk hingga angka ditemukan.",
+                "kind": "search",
+                "points": 4,
+                "maximum": 1500
+            }, {
+                "topic": "Pola grid",
+                "question": "Baris pertama mengikuti pola 0, 1, 1, 0, 1 yang berulang. Setiap baris berikutnya mengikuti siklus yang sama dengan titik awal bergeser dua posisi ke kiri. Tepat satu digit salah. Ketuk kotak yang salah.",
+                "kind": "grid",
+                "points": 4,
+                "grid": [[0, 1, 1, 0, 1, 0, 1, 1], [1, 0, 1, 0, 1, 1, 0, 1], [1, 0, 1, 1, 0, 1, 0, 1], [1, 1, 0, 1, 0, 1, 1, 0], [0, 1, 0, 1, 1, 0, 1, 0], [0, 1, 1, 0, 1, 0, 0, 1], [1, 0, 1, 0, 1, 1, 0, 1], [1, 0, 1, 1, 0, 1, 0, 1]]
+            }, {
+                "topic": "Pola grid",
+                "question": "Baris ganjil merupakan acuan yang benar. Baris genap tepat di bawahnya harus memiliki digit kebalikan pada setiap kolom (0 menjadi 1, dan 1 menjadi 0). Tepat satu digit salah. Ketuk kotak yang salah.",
+                "kind": "grid",
+                "points": 4,
+                "grid": [[0, 1, 1, 0, 1, 0, 0, 1], [1, 0, 0, 1, 0, 1, 1, 0], [1, 0, 0, 1, 1, 0, 1, 0], [0, 1, 1, 0, 0, 1, 0, 1], [0, 0, 1, 0, 1, 1, 0, 1], [1, 1, 0, 0, 0, 0, 1, 0], [1, 1, 0, 1, 0, 0, 1, 0], [0, 0, 1, 0, 1, 1, 0, 1]]
+            }, {
+                "topic": "Pola grid",
+                "question": "Empat kolom kiri adalah acuan yang benar. Empat kolom kanan harus menjadi bayangan cermin kolom kiri pada baris yang sama. Tepat satu digit salah. Ketuk kotak yang salah.",
+                "kind": "grid",
+                "points": 4,
+                "grid": [[0, 1, 1, 0, 0, 1, 1, 0], [1, 0, 0, 1, 1, 0, 0, 1], [1, 1, 0, 1, 1, 0, 1, 1], [0, 0, 1, 0, 0, 1, 0, 0], [1, 0, 1, 1, 1, 1, 0, 1], [0, 1, 0, 1, 1, 0, 1, 0], [1, 1, 1, 0, 0, 0, 1, 1], [0, 1, 1, 1, 1, 1, 1, 0]]
+            }, {
+                "topic": "Pola grid",
+                "question": "Empat baris atas adalah acuan yang benar. Baris 5–8 mengulang baris 1–4 secara berurutan, tetapi setiap baris digeser dua kotak ke kanan secara melingkar (dua digit terakhir pindah ke awal). Tepat satu digit salah. Ketuk kotak yang salah.",
+                "kind": "grid",
+                "points": 4,
+                "grid": [[1, 0, 1, 1, 0, 0, 1, 0], [0, 1, 0, 0, 1, 1, 0, 1], [1, 1, 0, 1, 0, 1, 0, 0], [0, 0, 1, 0, 1, 0, 1, 1], [1, 0, 1, 0, 1, 1, 0, 0], [0, 1, 0, 1, 0, 0, 1, 1], [0, 0, 1, 1, 0, 1, 0, 1], [1, 1, 1, 0, 1, 0, 1, 0]]
+            }];
+            function targetFor(attempt, i, max) {
+                let h = 2166136261;
+                const t = attempt + ':' + i + ':vii-final';
+                for (let k = 0; k < t.length; k++)
+                    h = Math.imul(h ^ t.charCodeAt(k), 16777619);
+                return (h >>> 0) % max + 1
+            }
+            function searchState(attempt, i, guesses) {
+                const max = QUESTIONS[i].maximum
+                  , target = targetFor(attempt, i, max);
+                let lo = 1
+                  , hi = max
+                  , found = false
+                  , proper = true
+                  , valid = true;
+                const trace = [];
+                for (const n of guesses) {
+                    if (found || !Number.isInteger(n) || n < lo || n > hi) {
+                        valid = false;
+                        break
+                    }
+                    const mid = (lo + hi) / 2;
+                    if (n !== Math.floor(mid) && n !== Math.ceil(mid))
+                        proper = false;
+                    const before = [lo, hi];
+                    if (n === target)
+                        found = true;
+                    else if (n < target)
+                        lo = n + 1;
+                    else
+                        hi = n - 1;
+                    trace.push({
+                        n,
+                        before,
+                        result: found ? 'Benar' : n < target ? 'Lebih besar' : 'Lebih kecil',
+                        after: [lo, hi]
+                    })
+                }
+                return {
+                    lo,
+                    hi,
+                    found,
+                    proper,
+                    valid,
+                    trace,
+                    target
+                }
+            }
+            function filledAnswer(attempt, i, v) {
+                return QUESTIONS[i].kind === 'search' ? Array.isArray(v) && searchState(attempt, i, v).found : typeof v === 'string' && v.trim() !== ''
+            }
+            // Gunakan URL deployment KHUSUS kelas VII. Jangan gunakan URL ujian kelas VIII.
+            const CLOUD_URL = 'PASTE_APPS_SCRIPT_VII_EXEC_URL_HERE';
+            const TEST_MODE = true;
+            const EXAM = 'pab5-informatika-vii-final-004'
+              , KEY = EXAM + ':state'
+              , GRACE = 10000
+              , LOCK = 180000
+              , STALL = 8000;
+            const $ = id => document.getElementById(id)
+              , iso = () => new Date().toISOString()
+              , rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1))
+              , phase = () => s?.finished ? 'final' : 'progress'
+              , active = () => !!s && !s.finished
+              , locked = () => active() && s.lockUntil > Date.now()
+              , configured = () => /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(CLOUD_URL);
+            let s = null
+              , busy = false
+              , timer = null
+              , toastTimer = null
+              , homeTimer = null
+              , holdReceipt = false
+              , lastTick = performance.now()
+              , lastStall = -1e9
+              , hiddenStart = null;
+            function save() {
+                try {
+                    localStorage.setItem(KEY, JSON.stringify(s));
+                    $('saveStatus').textContent = '✓ Tersimpan lokal';
+                    return true
+                } catch (e) {
+                    $('saveStatus').textContent = 'Gagal simpan!';
+                    return false
+                }
+            }
+            function toast(t) {
+                $('toast').textContent = t;
+                $('toast').hidden = false;
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout( () => $('toast').hidden = true, 5000)
+            }
+            function report(type, detail='') {
+                if (!s)
+                    return;
+                const tech = ['network_offline', 'network_online', 'device_stall', 'interruption_offline', 'interruption_uncertain', 'interruption_recovery'];
+                if (tech.includes(type))
+                    s.technical++;
+                if (type === 'background_warning')
+                    s.warnings++;
+                if (type === 'background_lock')
+                    s.penalties++;
+                s.events.push({
+                    type,
+                    at: iso(),
+                    question: s.current + 1,
+                    detail
+                });
+                if (s.events.length > 1000)
+                    s.events.shift();
+                save()
+            }
+            function identity(v) {
+                return v.trim().replace(/\s+/g, ' ')
+            }
+            function okName(v) {
+                return !!v && !/^[=+\-@]/.test(v) && !/[\x00-\x1f\x7f]/.test(v)
+            }
+            function newState(name, cls) {
+                return {
+                    exam: EXAM,
+                    name,
+                    cls,
+                    started: iso(),
+                    finished: '',
+                    attempt: crypto.randomUUID(),
+                    token: Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''),
+                    current: 0,
+                    answers: QUESTIONS.map(q => q.kind === 'search' ? [] : ''),
+                    events: [],
+                    warnings: 0,
+                    penalties: 0,
+                    technical: 0,
+                    lockUntil: 0,
+                    rev: 0,
+                    ack: false,
+                    pending: null,
+                    queue: {
+                        phase: 'progress',
+                        due: Date.now() + rnd(2000, 62000),
+                        failures: 0
+                    }
+                }
+            }
+            function filled(i) {
+                return filledAnswer(s.attempt, i, s.answers[i])
+            }
+            function answeredCount() {
+                return QUESTIONS.reduce( (n, _, i) => n + Number(filled(i)), 0)
+            }
+            function updateProgress() {
+                const n = answeredCount();
+                $('lockedCount').textContent = `${n}/25 terjawab`;
+                $('fill').style.width = n / 25 * 100 + '%';
+                $('dots').querySelectorAll('button').forEach( (b, i) => {
+                    b.classList.toggle('done', filled(i));
+                    b.classList.toggle('active', i === s.current);
+                    b.setAttribute('aria-label', `Soal ${i + 1}, ${filled(i) ? 'terjawab' : 'belum terjawab'}${i === s.current ? ', aktif' : ''}`);
+                    if (i === s.current)
+                        b.setAttribute('aria-current', 'step');
+                    else
+                        b.removeAttribute('aria-current')
+                }
+                )
+            }
+            function goTo(i) {
+                if (!active() || locked() || !Number.isInteger(i) || i < 0 || i >= QUESTIONS.length || i === s.current)
+                    return;
+                const old = s.current;
+                s.current = i;
+                if (!save()) {
+                    s.current = old;
+                    toast('Gagal menyimpan progres. Coba lagi.');
+                    return
+                }
+                render();
+                window.scrollTo(0, 0)
+            }
+            function make(tag, cls, text) {
+                const el = document.createElement(tag);
+                if (cls)
+                    el.className = cls;
+                if (text !== undefined)
+                    el.textContent = text;
+                return el
+            }
+            function putAnswer(i, value) {
+                const old = s.answers[i];
+                s.answers[i] = value;
+                if (!save()) {
+                    s.answers[i] = old;
+                    toast('Gagal menyimpan jawaban. Coba lagi.');
+                    return false
+                }
+                updateProgress();
+                return true
+            }
+            function drawPuzzle(q, i) {
+                const host = $('choices')
+                  , m = make('div', 'answergrid');
+                m.style.gridTemplateColumns = '18px repeat(' + q.grid[0].length + ', minmax(0,1fr))';
+                m.append(make('span', 'gridaxis', ''));
+                q.grid[0].forEach( (_, c) => m.append(make('span', 'gridaxis', String(c + 1))));
+                q.grid.forEach( (row, r) => {
+                    m.append(make('span', 'gridaxis', String(r + 1)));
+                    row.forEach( (v, c) => {
+                        const coord = (r + 1) + ',' + (c + 1)
+                          , b = make('button', (s.answers[i] === coord ? 'picked' : ''), String(v));
+                        b.type = 'button';
+                        b.setAttribute('aria-label', 'Baris ' + (r + 1) + ', kolom ' + (c + 1) + ', nilai ' + v);
+                        b.setAttribute('aria-pressed', String(s.answers[i] === coord));
+                        b.onclick = () => {
+                            if (!active() || locked() || s.current !== i)
+                                return;
+                            if (putAnswer(i, coord))
+                                renderAnswer(q, i)
+                        }
+                        ;
+                        m.append(b)
+                    }
+                    )
+                }
+                );
+                host.append(m);
+                const a = s.answers[i];
+                host.append(make('p', 'legendtext', a ? 'Pilihan: baris ' + a.split(',')[0] + ', kolom ' + a.split(',')[1] + '. Ketuk kotak lain untuk mengubah.' : 'Ketuk satu kotak yang menurut Anda salah.'))
+            }
+            function drawSearch(q, i) {
+                const host = $('choices')
+                  , st = searchState(s.attempt, i, s.answers[i]);
+                const range = make('div', 'rangebox');
+                range.append(make('div', 'small', 'Rentang kandidat saat ini'));
+                const line = make('div', 'rangeline');
+                line.append(make('span', '', String(st.lo)), make('span', 'small', 'sampai'), make('span', '', String(st.hi)));
+                range.append(line);
+                host.append(range);
+                if (st.found) {
+                    host.append(make('p', 'searchok', '✓ Benar! Angka ' + st.target + ' ditemukan dalam ' + st.trace.length + ' tebakan.'));
+                    const next = make('button', 'wide', 'Lanjut ke soal berikutnya →');
+                    next.type = 'button';
+                    next.onclick = () => goTo(i + 1);
+                    host.append(next)
+                } else {
+                    const f = make('form', 'guessrow')
+                      , l = make('label', 'field', 'Tebakan Anda')
+                      , inp = make('input');
+                    inp.type = 'text';
+                    inp.inputMode = 'numeric';
+                    inp.autocomplete = 'off';
+                    inp.maxLength = 5;
+                    inp.required = true;
+                    inp.placeholder = 'Masukkan angka';
+                    l.append(inp);
+                    const btn = make('button', '', 'Tebak');
+                    btn.type = 'submit';
+                    f.append(l, btn);
+                    f.onsubmit = e => {
+                        e.preventDefault();
+                        if (!active() || locked() || s.current !== i)
+                            return;
+                        const val = inp.value.trim()
+                          , n = Number(val);
+                        if (!/^\d+$/.test(val) || !Number.isSafeInteger(n) || n < st.lo || n > st.hi) {
+                            toast('Masukkan angka antara ' + st.lo + ' dan ' + st.hi + '.');
+                            return
+                        }
+                        if (putAnswer(i, [...s.answers[i], n]))
+                            renderAnswer(q, i)
+                    }
+                    ;
+                    host.append(f);
+                    if (st.trace.length) {
+                        const last = st.trace.at(-1);
+                        host.append(make('div', 'notice', 'Angka rahasia ' + (last.result === 'Lebih besar' ? 'lebih besar' : 'lebih kecil') + ' dari ' + last.n + '.'))
+                    } else
+                        host.append(make('p', 'legendtext', 'Gunakan nilai tengah dari rentang. Rentang akan menyempit setelah setiap tebakan.'))
+                }
+                const hist = make('div', 'searchhistory');
+                hist.append(make('b', '', 'Riwayat tebakan (' + st.trace.length + ')'));
+                st.trace.forEach( (t, k) => hist.append(make('p', '', `${k + 1}. Rentang ${t.before.join('–')} · Tebakan ${t.n} · ${t.result}`)));
+                host.append(hist)
+            }
+            function renderAnswer(q, i) {
+                $('choices').replaceChildren();
+                const typed = q.kind !== 'search' && q.kind !== 'grid';
+                $('essayWrap').hidden = !typed;
+                if (q.kind === 'grid')
+                    drawPuzzle(q, i);
+                else if (q.kind === 'search')
+                    drawSearch(q, i);
+                else {
+                    $('essay').value = s.answers[i];
+                    $('essay').inputMode = q.kind === 'word' ? 'text' : 'numeric';
+                    $('essay').placeholder = q.kind === 'word' ? 'Ketik kata' : 'Ketik angka';
+                    $('chars').textContent = q.kind === 'binary' ? 'Gunakan 0 dan 1 saja.' : q.kind === 'decimal' ? 'Tulis angka desimal tanpa satuan.' : 'Huruf besar atau kecil boleh.'
+                }
+            }
+            function render() {
+                if (!s) {
+                    $('login').hidden = false;
+                    $('exam').hidden = $('finish').hidden = true;
+                    return
+                }
+                $('login').hidden = true;
+                $('exam').hidden = !!s.finished;
+                $('finish').hidden = !s.finished;
+                if (s.finished) {
+                    $('receipt').textContent = `${s.name} · ${s.cls} · ${answeredCount()}/25 terjawab`;
+                    updateStatus();
+                    return
+                }
+                const i = s.current
+                  , q = QUESTIONS[i];
+                $('who').textContent = s.name + ' · ' + s.cls;
+                $('qcount').textContent = `Soal ${i + 1}/25`;
+                $('dots').replaceChildren(...QUESTIONS.map( (_, j) => {
+                    const b = make('button', 'dot', String(j + 1));
+                    b.type = 'button';
+                    b.onclick = () => goTo(j);
+                    return b
+                }
+                ));
+                updateProgress();
+                $('topic').textContent = q.topic;
+                $('points').textContent = q.points + ' poin';
+                $('typeLabel').textContent = q.kind === 'search' ? 'SIMULASI · TEMUKAN ANGKA' : q.kind === 'grid' ? 'POLA GRID · PILIH KOTAK SALAH' : 'ISIAN SINGKAT · KETIK JAWABAN';
+                $('prompt').textContent = q.question;
+                $('figures').replaceChildren();
+                renderAnswer(q, i);
+                $('prev').disabled = i === 0;
+                $('next').disabled = i === 24;
+                updateStatus();
+                tick()
+            }
+            $('essay').addEventListener('input', () => {
+                if (!active() || locked() || ['grid', 'search'].includes(QUESTIONS[s.current].kind))
+                    return;
+                const i = s.current;
+                if (!putAnswer(i, $('essay').value))
+                    $('essay').value = s.answers[i]
+            }
+            );
+            $('form').addEventListener('submit', e => {
+                e.preventDefault();
+                if (s)
+                    return;
+                const name = identity($('name').value)
+                  , cls = identity($('cls').value);
+                if (!okName(name) || !okName(cls)) {
+                    toast('Nama atau kelas tidak valid.');
+                    return
+                }
+                try {
+                    s = newState(name, cls)
+                } catch (e) {
+                    toast('Gunakan browser modern melalui HTTPS.');
+                    return
+                }
+                if (!save()) {
+                    s = null;
+                    toast('Penyimpanan lokal tidak tersedia. Hubungi guru.');
+                    return
+                }
+                report('exam_started');
+                render();
+                schedule()
+            }
+            );
+            $('prev').onclick = () => goTo(s.current - 1);
+            $('next').onclick = () => goTo(s.current + 1);
+            $('submitExam').onclick = () => {
+                if (!active() || locked())
+                    return;
+                const missing = 25 - answeredCount();
+                $('confirmTitle').textContent = 'Selesaikan ujian?';
+                $('blankNotice').hidden = missing === 0;
+                $('blankNotice').textContent = `${missing} soal belum dijawab. Anda bisa kembali memeriksa sebelum mengirim.`;
+                $('confirm').showModal()
+            }
+            ;
+            $('cancel').onclick = () => $('confirm').close();
+            $('advance').onclick = () => {
+                if (!active() || locked())
+                    return;
+                const old = JSON.stringify(s);
+                s.events.push({
+                    type: 'exam_submitted',
+                    at: iso(),
+                    question: s.current + 1,
+                    detail: answeredCount() + '/25 terjawab'
+                });
+                s.finished = iso();
+                s.queue = {
+                    phase: 'final',
+                    due: Date.now() + rnd(5000, 125000),
+                    failures: 0
+                };
+                if (!save()) {
+                    s = JSON.parse(old);
+                    toast('Gagal menyimpan. Ujian belum dikirim.');
+                    return
+                }
+                $('confirm').close();
+                render();
+                window.scrollTo(0, 0);
+                schedule()
+            }
+            ;
+            function mmss(n) {
+                n = Math.max(0, Math.ceil(n / 1000));
+                return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0')
+            }
+            function updateStatus() {
+                if (!s)
+                    return;
+                $('offline').hidden = navigator.onLine !== false;
+                let msg;
+                if (s.ack)
+                    msg = '✓ Hasil diterima server.';
+                else if (!configured())
+                    msg = 'Server belum dikonfigurasi · data lokal saja.';
+                else if (s.halt)
+                    msg = 'Pengiriman ditolak: ' + s.halt + '. Hubungi guru.';
+                else if (!navigator.onLine)
+                    msg = 'Offline · antrean tersimpan lokal.';
+                else if (busy)
+                    msg = 'Mengirim data ke server…';
+                else
+                    msg = (s.finished ? 'Antrean hasil akhir' : 'Sinkronisasi berkala') + ' · percobaan berikutnya ' + mmss((s.queue?.due || Date.now()) - Date.now()) + (s.lastAck ? ' · diterima terakhir ' + new Date(s.lastAck).toLocaleTimeString('id-ID') : '');
+                $('examCloud').textContent = msg;
+                $('finishCloud').textContent = msg;
+                $('home').hidden = !TEST_MODE;
+                $('home').disabled = !s.ack;
+                $('retry').hidden = s.ack;
+                if (s.finished && s.ack && TEST_MODE && !homeTimer && !holdReceipt)
+                    homeTimer = setTimeout(reset, 8000)
+            }
+            function reset() {
+                if (!TEST_MODE || !s?.ack)
+                    return;
+                clearTimeout(homeTimer);
+                homeTimer = null;
+                try {
+                    localStorage.removeItem(KEY)
+                } catch (e) {
+                    toast('Gagal membersihkan sesi lokal.');
+                    return
+                }
+                s = null;
+                holdReceipt = false;
+                $('form').reset();
+                render();
+                $('saveStatus').textContent = 'Siap'
+            }
+            $('home').onclick = reset;
+            $('backup').onclick = () => {
+                if (!s)
+                    return;
+                clearTimeout(homeTimer);
+                homeTimer = null;
+                holdReceipt = true;
+                const {token, pending, ...data} = s;
+                const b = new Blob([JSON.stringify(data, null, 2)],{
+                    type: 'application/json'
+                })
+                  , url = URL.createObjectURL(b)
+                  , a = make('a');
+                a.href = url;
+                a.download = 'Ujian-VII-' + s.attempt + '.json';
+                a.click();
+                setTimeout( () => URL.revokeObjectURL(url), 2000)
+            }
+            ;
+            function payload() {
+                return {
+                    exam: EXAM,
+                    protocol: 1,
+                    attempt: s.attempt,
+                    token: s.token,
+                    rev: ++s.rev,
+                    messageId: crypto.randomUUID(),
+                    name: s.name,
+                    cls: s.cls,
+                    started: s.started,
+                    finished: s.finished,
+                    submitted: !!s.finished,
+                    current: s.current,
+                    answers: s.answers.slice(),
+                    events: s.events.slice(-250),
+                    warnings: s.warnings,
+                    penalties: s.penalties,
+                    technical: s.technical
+                }
+            }
+            function retryDelay(n) {
+                const b = Math.min(120000, 15000 * 2 ** Math.min(n - 1, 3));
+                return rnd(b, b * 2)
+            }
+            function schedule() {
+                clearTimeout(timer);
+                timer = null;
+                if (!s || !configured() || s.ack || s.halt || busy || !navigator.onLine)
+                    return;
+                timer = setTimeout(send, Math.max(0, s.queue.due - Date.now()))
+            }
+            async function send() {
+                if (!s || busy || s.ack || s.halt || !configured() || !navigator.onLine)
+                    return;
+                if (s.queue.due > Date.now()) {
+                    schedule();
+                    return
+                }
+                busy = true;
+                let failure = 0;
+                try {
+                    if (!s.pending)
+                        s.pending = payload();
+                    const p = s.pending;
+                    failure = (s.queue.failures || 0) + 1;
+                    s.queue.due = Date.now() + 25000 + retryDelay(failure);
+                    if (!save())
+                        throw Error('LOCAL_STORAGE');
+                    updateStatus();
+                    const c = new AbortController()
+                      , t = setTimeout( () => c.abort(), 25000);
+                    let r;
+                    try {
+                        r = await fetch(CLOUD_URL, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'text/plain;charset=UTF-8'
+                            },
+                            body: JSON.stringify(p),
+                            credentials: 'omit',
+                            redirect: 'follow',
+                            signal: c.signal
+                        });
+                        if (!r.ok)
+                            throw Error('HTTP');
+                        r = await r.json()
+                    } finally {
+                        clearTimeout(t)
+                    }
+                    if (!r.ok) {
+                        if (['BAD_REQUEST', 'BAD_IDENTITY', 'DATA_LIMIT', 'SETUP_REQUIRED', 'SESSION_CONFLICT', 'SESSION_LIMIT', 'ALREADY_SUBMITTED', 'STALE_REVISION', 'LOCKED_STAGE'].includes(r.error)) {
+                            s.halt = r.error;
+                            save();
+                            return
+                        }
+                        throw Error(r.error || 'SERVER')
+                    }
+                    if (r.rev !== p.rev || r.messageId !== p.messageId || r.submitted !== p.submitted)
+                        throw Error('ACK');
+                    s.pending = null;
+                    s.lastAck = iso();
+                    if (p.submitted)
+                        s.ack = true;
+                    else
+                        s.queue = {
+                            phase: phase(),
+                            due: s.finished ? Date.now() + rnd(5000, 125000) : Date.now() + rnd(90000, 150000),
+                            failures: 0
+                        };
+                    save()
+                } catch (e) {
+                    s.queue = {
+                        phase: phase(),
+                        due: Date.now() + retryDelay(Math.max(1, failure)),
+                        failures: Math.max(1, failure)
+                    };
+                    save()
+                } finally {
+                    busy = false;
+                    updateStatus();
+                    schedule()
+                }
+            }
+            $('retry').onclick = () => {
+                if (!s || s.ack || busy)
+                    return;
+                if (s.halt) {
+                    s.halt = '';
+                    s.queue.due = Date.now() + rnd(15000, 30000);
+                    save()
+                }
+                schedule();
+                updateStatus()
+            }
+            ;
+            function tick() {
+                if (!s)
+                    return;
+                if (active()) {
+                    $('elapsed').textContent = mmss(Date.now() - Date.parse(s.started));
+                    const on = locked();
+                    $('lock').hidden = !on;
+                    $('main').inert = on;
+                    if (on) {
+                        if ($('confirm').open)
+                            $('confirm').close();
+                        $('countdown').textContent = mmss(s.lockUntil - Date.now())
+                    } else if (s.lockUntil) {
+                        s.lockUntil = 0;
+                        report('exit_lock_finished')
+                    }
+                } else {
+                    $('lock').hidden = true;
+                    $('main').inert = false
+                }
+                updateStatus()
+            }
+            function observationStart() {
+                if (!active() || locked() || s.observation)
+                    return;
+                const now = performance.now();
+                hiddenStart = now;
+                s.observation = {
+                    offline: !navigator.onLine,
+                    technical: now - lastTick > STALL || now - lastStall < STALL,
+                    pageExit: false
+                };
+                save()
+            }
+            function observationEnd() {
+                if (!active() || document.hidden || !s.observation)
+                    return;
+                const o = s.observation
+                  , dt = hiddenStart === null ? NaN : performance.now() - hiddenStart;
+                hiddenStart = null;
+                delete s.observation;
+                const d = Number.isFinite(dt) ? Math.round(dt / 1000) + ' detik' : '';
+                if (o.offline || !navigator.onLine)
+                    report('interruption_offline', d);
+                else if (o.technical || o.pageExit || !Number.isFinite(dt) || dt < 0)
+                    report('interruption_uncertain', d);
+                else if (dt < GRACE)
+                    report('interruption_short', d);
+                else if (locked())
+                    report('interruption_uncertain', d);
+                else if (!s.warnings) {
+                    report('background_warning', d);
+                    toast('Peringatan: jangan tinggalkan halaman ujian. Kejadian berikutnya dapat mengunci ujian.')
+                } else {
+                    s.lockUntil = Date.now() + LOCK;
+                    report('background_lock', d);
+                    tick()
+                }
+                save()
+            }
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden)
+                    observationStart();
+                else {
+                    observationEnd();
+                    lastTick = performance.now();
+                    schedule()
+                }
+            }
+            );
+            window.addEventListener('pagehide', () => {
+                if (active()) {
+                    observationStart();
+                    if (s.observation)
+                        s.observation.pageExit = true;
+                    save()
+                }
+            }
+            );
+            window.addEventListener('pageshow', () => {
+                if (!document.hidden)
+                    observationEnd()
+            }
+            );
+            window.addEventListener('beforeunload', e => {
+                if (active() || s?.finished && !s.ack) {
+                    save();
+                    e.preventDefault();
+                    e.returnValue = ''
+                }
+            }
+            );
+            window.addEventListener('offline', () => {
+                if (active()) {
+                    if (s.observation)
+                        s.observation.offline = true;
+                    report('network_offline')
+                }
+                clearTimeout(timer);
+                updateStatus()
+            }
+            );
+            window.addEventListener('online', () => {
+                if (active())
+                    report('network_online');
+                if (s && !s.ack && s.queue.due <= Date.now()) {
+                    s.queue.due = Date.now() + rnd(5000, 65000);
+                    save()
+                }
+                schedule();
+                updateStatus()
+            }
+            );
+            for (const event of ['copy', 'cut', 'paste', 'drop', 'contextmenu'])
+                document.addEventListener(event, e => {
+                    if (active()) {
+                        e.preventDefault();
+                        if (!locked())
+                            report(event + '_blocked');
+                        toast('Salin, potong, tempel, dan seret jawaban diblokir.')
+                    }
+                }
+                , true);
+            document.addEventListener('beforeinput', e => {
+                if (active() && ['insertFromPaste', 'insertFromDrop', 'insertFromPasteAsQuotation'].includes(e.inputType)) {
+                    e.preventDefault();
+                    report('paste_blocked')
+                }
+            }
+            , true);
+            setInterval( () => {
+                if (!document.hidden) {
+                    const now = performance.now();
+                    if (active() && !locked() && !s.observation && now - lastTick > STALL) {
+                        lastStall = now;
+                        report('device_stall', Math.round((now - lastTick) / 1000) + ' detik')
+                    }
+                    lastTick = now;
+                    tick()
+                }
+            }
+            , 1000);
+            $('configNotice').hidden = configured();
+            try {
+                const raw = localStorage.getItem(KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.exam !== EXAM || !Array.isArray(parsed.answers) || parsed.answers.length !== 25 || !Number.isInteger(parsed.current) || parsed.current < 0 || parsed.current > 24)
+                        throw Error('DATA');
+                    s = parsed;
+                    if (active()) {
+                        delete s.observation;
+                        report('interruption_recovery', 'Halaman dibuka kembali; penyebab tidak diketahui')
+                    }
+                    if (s.queue?.due <= Date.now() && !s.ack) {
+                        s.queue.due = Date.now() + rnd(5000, 65000);
+                        save()
+                    }
+                }
+            } catch (e) {
+                toast('Data lokal tidak dapat dibaca. Hubungi guru.');
+                $('form').querySelector('button').disabled = true
+            }
+            render();
+            schedule();
+        </script>
+    </body>
+</html>

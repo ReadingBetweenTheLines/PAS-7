@@ -1,0 +1,1500 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#f4f8f7">
+        <title>Coding Lab VII — Ayo Belajar!</title>
+        <style>
+            :root {
+                color-scheme: light;
+                --bg: #f4f8f7;
+                --ink: #233b42;
+                --muted: #526b70;
+                --primary: #176c67;
+                --line: #dce8e5;
+                --soft: #e5f2ef;
+                --warm: #fff2d7;
+                --green: #176447
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            [hidden] {
+                display: none!important
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font: 17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif
+            }
+
+            button,input,select {
+                font: inherit
+            }
+
+            button {
+                cursor: pointer
+            }
+
+            button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
+                outline: 3px solid #d38a20;
+                outline-offset: 3px
+            }
+
+            button:disabled {
+                opacity: .5;
+                cursor: default
+            }
+
+            .wrap {
+                max-width: 620px;
+                margin: auto;
+                padding: 0 18px
+            }
+
+            header {
+                background: white;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                padding: 13px 0
+            }
+
+            .mark {
+                background: #176c67;
+                color: white;
+                font: 800 17px monospace;
+                border-radius: 13px;
+                width: 43px;
+                height: 43px;
+                display: grid;
+                place-items: center
+            }
+
+            .brand strong {
+                display: block;
+                font-size: 16px;
+                line-height: 1.25
+            }
+
+            .small,small {
+                font-size: 13px;
+                color: var(--muted)
+            }
+
+            .home-link {
+                margin-left: auto;
+                background: var(--soft);
+                border: 0;
+                color: var(--primary);
+                border-radius: 12px;
+                min-height: 44px;
+                padding: 8px 13px;
+                font-weight: 700;
+                font-size: 14px
+            }
+
+            main {
+                padding-bottom: 28px!important
+            }
+
+            .hero {
+                margin: 20px 0 22px;
+                background: #dcefe9;
+                border-radius: 25px;
+                padding: 24px 22px;
+                position: relative;
+                overflow: hidden
+            }
+
+            .hero h1 {
+                font-size: clamp(29px,7vw,39px);
+                line-height: 1.15;
+                letter-spacing: -.8px;
+                margin: 0 0 12px;
+                max-width: 380px
+            }
+
+            .hero p {
+                font-size: 16px;
+                margin: 0;
+                max-width: 350px
+            }
+
+            .hero .eyebrow {
+                margin-bottom: 10px;
+                color: #176c67
+            }
+
+            .hero .hero-art {
+                position: absolute;
+                right: 12px;
+                bottom: 14px;
+                opacity: .4;
+                font: bold 36px monospace;
+                transform: rotate(-9deg);
+                color: #176c67;
+                pointer-events: none;
+                display: none
+            }
+
+            .eyebrow {
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 1.4px;
+                text-transform: uppercase
+            }
+
+            .home-heading {
+                font-size: 19px;
+                margin: 0 0 10px
+            }
+
+            .nav {
+                display: grid;
+                gap: 11px
+            }
+
+            .topic {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                text-align: left;
+                gap: 13px;
+                background: #fff;
+                color: var(--ink);
+                border: 1px solid var(--line);
+                border-radius: 18px;
+                padding: 14px 12px;
+                min-height: 82px;
+                box-shadow: 0 3px 0 #dae6e4
+            }
+
+            .topic-icon {
+                width: 53px;
+                height: 53px;
+                flex: 0 0 53px;
+                display: grid;
+                place-items: center;
+                border-radius: 16px;
+                font: bold 20px ui-monospace,monospace
+            }
+
+            .tone0 {
+                background: #e0efff;
+                color: #245d96
+            }
+
+            .tone1 {
+                background: #fce9c7;
+                color: #8d5014
+            }
+
+            .tone2 {
+                background: #eee5ff;
+                color: #66459f
+            }
+
+            .tone3 {
+                background: #d9f0e3;
+                color: #236844
+            }
+
+            .tone4 {
+                background: #fbe3e1;
+                color: #a04743
+            }
+
+            .topic-text {
+                flex: 1;
+                min-width: 0
+            }
+
+            .topic-text strong {
+                display: block;
+                font-size: 17px;
+                line-height: 1.35
+            }
+
+            .topic-text small {
+                display: block;
+                font-size: 13px;
+                line-height: 1.4;
+                margin-top: 3px
+            }
+
+            .topic-status {
+                display: block;
+                font-size: 11px;
+                color: var(--primary);
+                font-weight: 700;
+                margin-top: 3px
+            }
+
+            .arrow {
+                font-size: 28px;
+                color: #75938d
+            }
+
+            .reader-top {
+                padding: 20px 2px 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                font-size: 13px;
+                font-weight: 750;
+                color: var(--muted)
+            }
+
+            .progress {
+                height: 7px;
+                background: #dce9e6;
+                border-radius: 99px;
+                overflow: hidden;
+                margin: 0 0 18px
+            }
+
+            .progress i {
+                display: block;
+                background: #26977f;
+                height: 100%;
+                border-radius: 99px
+            }
+
+            .lesson {
+                background: white;
+                border: 1px solid var(--line);
+                border-radius: 23px;
+                padding: 23px 20px;
+                box-shadow: 0 4px 0 #e1eae8
+            }
+
+            .step h2 {
+                font-size: clamp(25px,6.5vw,32px);
+                letter-spacing: -.6px;
+                line-height: 1.16;
+                margin: 0 0 13px
+            }
+
+            .step h3 {
+                font-size: 18px;
+                line-height: 1.35;
+                margin: 0 0 8px
+            }
+
+            p {
+                margin: 0 0 12px
+            }
+
+            p:last-child {
+                margin-bottom: 0
+            }
+
+            .example {
+                background: #eef7f3;
+                border-radius: 15px;
+                padding: 16px;
+                margin: 16px 0
+            }
+
+            .example p {
+                margin: 0 0 8px
+            }
+
+            .example p:last-child {
+                margin: 0
+            }
+
+            .formula {
+                font: 750 20px/1.6 ui-monospace,Consolas,monospace;
+                overflow-wrap: anywhere;
+                color: #176c67;
+                margin: 6px 0
+            }
+
+            .steps {
+                padding-left: 23px;
+                margin: 10px 0
+            }
+
+            .steps li {
+                margin: 8px 0
+            }
+
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 14px;
+                margin: 10px 0
+            }
+
+            .table th,.table td {
+                padding: 7px 3px;
+                border-bottom: 1px solid #d7e6e0;
+                text-align: center
+            }
+
+            .table th {
+                color: var(--muted);
+                font-size: 12px
+            }
+
+            .place,.digits {
+                display: grid;
+                grid-template-columns: repeat(6,minmax(0,1fr));
+                gap: 4px;
+                text-align: center;
+                margin: 10px 0
+            }
+
+            .digits {
+                display: flex;
+                justify-content: center
+            }
+
+            .place span,.digits span {
+                background: white;
+                border: 1px solid #ccdcd6;
+                border-radius: 7px;
+                padding: 6px 0;
+                font: 750 19px/1.5 monospace
+            }
+
+            .digits span {
+                flex: 1;
+                max-width: 48px
+            }
+
+            .place .val {
+                font-size: 12px;
+                color: var(--muted);
+                background: transparent;
+                border: 0;
+                padding: 0
+            }
+
+            .down {
+                text-align: center;
+                color: var(--primary);
+                font-size: 22px
+            }
+
+            .practice,.practice-slot {
+                border-top: 1px solid var(--line);
+                padding-top: 18px;
+                margin-top: 19px
+            }
+
+            .practice-slot h3 {
+                color: var(--primary);
+                font-size: 19px
+            }
+
+            .exercise label {
+                display: block;
+                font-weight: 600;
+                margin-bottom: 10px
+            }
+
+            .inputrow {
+                display: flex;
+                gap: 8px;
+                align-items: stretch
+            }
+
+            .inputrow input {
+                width: 0;
+                flex: 1;
+                min-width: 0;
+                border: 2px solid #cbded8;
+                border-radius: 12px;
+                padding: 10px 12px;
+                background: white;
+                color: var(--ink);
+                min-height: 50px
+            }
+
+            .btn {
+                background: var(--primary);
+                color: white;
+                border: 0;
+                border-radius: 12px;
+                padding: 11px 15px;
+                min-height: 48px;
+                font-weight: 700;
+                box-shadow: 0 3px 0 #10534e
+            }
+
+            .btn.alt {
+                background: var(--soft);
+                color: var(--primary);
+                box-shadow: none
+            }
+
+            .feedback {
+                font-size: 15px;
+                margin-top: 9px;
+                color: var(--muted)
+            }
+
+            .feedback:empty {
+                display: none
+            }
+
+            .feedback.good {
+                color: var(--green);
+                font-weight: 700
+            }
+
+            .feedback.bad {
+                color: #8e4f20
+            }
+
+            .tip {
+                background: var(--warm);
+                padding: 13px;
+                border-radius: 12px;
+                font-size: 15px;
+                margin: 14px 0
+            }
+
+            .alphabet {
+                display: grid;
+                grid-template-columns: repeat(13,minmax(0,1fr));
+                gap: 3px;
+                margin: 12px 0
+            }
+
+            .alphabet span {
+                border: 1px solid #cfded9;
+                border-radius: 5px;
+                text-align: center;
+                font: 650 13px/2.1 monospace;
+                background: white
+            }
+
+            .pattern {
+                font-weight: 750;
+                font-size: 20px;
+                overflow-wrap: anywhere;
+                color: var(--primary)
+            }
+
+            .searchpanel {
+                background: #eef7f3;
+                border-radius: 15px;
+                padding: 14px
+            }
+
+            .range {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                font-weight: 750;
+                font-size: 28px;
+                color: var(--primary);
+                margin: 8px 0
+            }
+
+            .rangebar {
+                height: 9px;
+                background: #d1e3dc;
+                border-radius: 20px;
+                position: relative;
+                overflow: hidden;
+                margin-bottom: 16px
+            }
+
+            .rangebar i {
+                position: absolute;
+                height: 100%;
+                background: #2d9982;
+                border-radius: 20px
+            }
+
+            .searchlog {
+                max-height: 200px;
+                overflow: auto
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(6,minmax(0,1fr));
+                gap: 4px;
+                max-width: 440px;
+                margin: 12px auto
+            }
+
+            .grid button,.grid span {
+                display: grid;
+                place-items: center;
+                aspect-ratio: 1.1;
+                border: 1px solid #c9c9c9;
+                background: #f7f7f7;
+                border-radius: 5px;
+                color: #252525;
+                font: 650 19px/1 monospace;
+                min-width: 0
+            }
+
+            .grid button.chosen {
+                outline: 3px solid #222;
+                outline-offset: -3px
+            }
+
+            .grid-controls {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                align-items: center
+            }
+
+            .grid-controls select {
+                flex: 1;
+                min-width: 145px;
+                border: 1px solid #cbded8;
+                border-radius: 10px;
+                padding: 11px 8px;
+                background: white;
+                color: var(--ink);
+                font-size: 15px
+            }
+
+            .footer-nav {
+                display: flex;
+                gap: 12px;
+                margin-top: 20px
+            }
+
+            .footer-nav button {
+                flex: 1
+            }
+
+            .save-status {
+                color: var(--muted);
+                font-size: 12px;
+                text-align: center;
+                margin: 16px 0 0
+            }
+
+            footer {
+                text-align: center;
+                color: var(--muted);
+                font-size: 12px;
+                margin: 25px 0 0
+            }
+
+            details {
+                margin: 8px 0
+            }
+
+            summary {
+                font-weight: 700;
+                cursor: pointer
+            }
+
+            @media(min-width: 580px) {
+                .hero .hero-art {
+                    display:block
+                }
+            }
+
+            @media(max-width: 360px) {
+                .wrap {
+                    padding:0 12px
+                }
+
+                .lesson {
+                    padding: 19px 14px
+                }
+
+                .hero {
+                    padding: 22px 17px
+                }
+
+                .inputrow {
+                    flex-wrap: wrap
+                }
+
+                .inputrow input {
+                    min-width: 125px
+                }
+
+                .alphabet span {
+                    font-size: 11px
+                }
+
+                .topic-icon {
+                    width: 46px;
+                    height: 46px;
+                    flex-basis: 46px
+                }
+
+                .topic {
+                    gap: 10px
+                }
+
+                .table td {
+                    padding: 6px 1px
+                }
+            }
+
+            @media(prefers-reduced-motion:no-preference) {
+                button {
+                    transition: transform .12s,background .12s
+                }
+
+                button:active:not(:disabled) {
+                    transform: translateY(2px)
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="wrap brand">
+                <div class="mark" aria-hidden="true">01</div>
+                <div>
+                    <strong>Coding Lab VII</strong>
+                    <small>Belajar informatika</small>
+                </div>
+                <button id="homeBtn" class="home-link" hidden>Materi</button>
+            </div>
+        </header>
+        <main class="wrap">
+            <div id="home">
+                <div class="hero">
+                    <div class="eyebrow">Kisi-kisi UAS · Kelas VII</div>
+                    <h1>Ayo belajar logika!</h1>
+                    <p>Pilih materi, lihat contoh, lalu coba sendiri. Belajar pelan-pelan, tidak perlu terburu-buru.</p>
+                    <div class="hero-art" aria-hidden="true">0 1 ?</div>
+                </div>
+                <h2 class="home-heading">Mau belajar apa?</h2>
+                <nav id="nav" class="nav" aria-label="Pilih materi"></nav>
+                <footer>Contoh latihan berbeda dari soal ujian.</footer>
+            </div>
+            <div id="reader" hidden>
+                <div class="reader-top">
+                    <span id="topicName"></span>
+                    <span id="pageCount"></span>
+                </div>
+                <div class="progress" aria-hidden="true">
+                    <i id="progressFill"></i>
+                </div>
+                <section class="lesson" id="lesson0" hidden>
+                    <article class="step" hidden>
+                        <h2>Biner ke desimal</h2>
+                        <p>Biner hanya memakai 0 dan 1. Baca nilai tempat dari kanan: 1, 2, 4, 8, 16, 32, 64, 128, 256.</p>
+                        <div class="example">
+                            <p>
+                                Contoh: <b>100110</b>
+                            </p>
+                            <div aria-label="Nilai tempat dan digit biner" class="place">
+                                <span class="val">32</span>
+                                <span class="val">16</span>
+                                <span class="val">8</span>
+                                <span class="val">4</span>
+                                <span class="val">2</span>
+                                <span class="val">1</span>
+                                <span>1</span>
+                                <span>0</span>
+                                <span>0</span>
+                                <span>1</span>
+                                <span>1</span>
+                                <span>0</span>
+                            </div>
+                            <p>Jumlahkan nilai tempat yang digitnya 1.</p>
+                            <div class="formula">32 + 4 + 2 = 38</div>
+                        </div>
+                        <div class="practice-slot" data-exercise="0-0"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Desimal ke biner</h2>
+                        <p>Bagi angka dengan 2. Catat setiap sisa, lalu baca dari bawah ke atas.</p>
+                        <div class="example">
+                            <p>
+                                Contoh: ubah <b>53</b> menjadi biner. Bagi dengan 2 berulang kali, catat sisanya.
+                            </p>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Pembagian</th>
+                                        <th>Hasil bulat</th>
+                                        <th>Sisa</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>53 ÷ 2</td>
+                                        <td>26</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>26 ÷ 2</td>
+                                        <td>13</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13 ÷ 2</td>
+                                        <td>6</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6 ÷ 2</td>
+                                        <td>3</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3 ÷ 2</td>
+                                        <td>1</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1 ÷ 2</td>
+                                        <td>0</td>
+                                        <td>1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p>Baca sisa dari bawah ke atas.</p>
+                            <div class="formula">110101</div>
+                        </div>
+                        <div class="practice-slot" data-exercise="0-1"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Penjumlahan biner</h2>
+                        <p>Ingat: 1 + 1 = 10. Tulis 0 dan simpan 1. Kamu juga boleh mengubah angka ke desimal dahulu.</p>
+                        <div class="example">
+                            <div class="formula">10100 + 10001</div>
+                            <p>20 + 17 = 37</p>
+                            <p>
+                                Ubah 37 menjadi biner: <b>100101</b>.
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="0-2"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Perkalian biner</h2>
+                        <p>0 dikali angka apa pun hasilnya 0. 1 × 1 = 1. Cara mudah: ubah ke desimal, kalikan, lalu ubah kembali ke biner.</p>
+                        <div class="example">
+                            <div class="formula">10001 × 10000</div>
+                            <p>17 × 16 = 272</p>
+                            <p>
+                                Hasil biner: <b>100010000</b>.
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="0-3"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Tambah satu</h2>
+                        <p>Bilangan berikutnya berarti nilainya bertambah satu.</p>
+                        <div class="example">
+                            <div class="formula">100111 + 1 = 101000</div>
+                            <p>39 + 1 = 40 dalam desimal.</p>
+                        </div>
+                        <div class="practice-slot" data-exercise="0-4"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Nilai tempat</h2>
+                        <p>Hitung posisi digit dari kanan. Setiap langkah ke kiri, nilai tempat dikali 2.</p>
+                        <div class="example">
+                            <div class="place">
+                                <span class="val">32</span>
+                                <span class="val">16</span>
+                                <span class="val">8</span>
+                                <span class="val">4</span>
+                                <span class="val">2</span>
+                                <span class="val">1</span>
+                                <span>1</span>
+                                <span>0</span>
+                                <span>0</span>
+                                <span>1</span>
+                                <span>1</span>
+                                <span>0</span>
+                            </div>
+                            <p>
+                                Digit paling kiri bernilai <b>32</b>.
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="0-5"></div>
+                    </article>
+                </section>
+                <section class="lesson" id="lesson1" hidden>
+                    <article class="step" hidden>
+                        <h2>Membuat sandi</h2>
+                        <p>Caesar cipher menggeser huruf dalam alfabet. Mulai menghitung dari huruf setelah huruf asal.</p>
+                        <div id="alphabet" class="alphabet" aria-label="Alfabet A sampai Z"></div>
+                        <div class="example">
+                            <p>
+                                Geser kata <b>MEJA</b> maju 3 langkah.
+                            </p>
+                            <div class="formula">M → P, E → H, J → M, A → D</div>
+                            <p>
+                                Hasil: <b>PHMD</b>
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="1-0"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Membaca sandi</h2>
+                        <p>Untuk membaca sandi, geser ke arah sebaliknya. Jika enkripsi maju 3, dekripsi mundur 3.</p>
+                        <div class="example">
+                            <p>
+                                Sandi <b>PHMD</b> dibuat dengan geser maju 3. Untuk mengembalikan kata asli, geser mundur 3.
+                            </p>
+                            <div class="formula">P → M, H → E, M → J, D → A</div>
+                            <p>
+                                Hasil: <b>MEJA</b>
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="1-1"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Melewati A dan Z</h2>
+                        <p>Setelah Z kembali ke A. Sebelum A kembali ke Z.</p>
+                        <div class="example">
+                            <p>
+                                Y maju 4: Z, A, B, C → <b>C</b>.
+                            </p>
+                            <p>
+                                B mundur 4: A, Z, Y, X → <b>X</b>.
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="1-2"></div>
+                    </article>
+                </section>
+                <section class="lesson" id="lesson2" hidden>
+                    <article class="step" hidden>
+                        <h2>Selisih tetap</h2>
+                        <p>Cari aturan angka, lalu gunakan untuk menemukan angka berikutnya.</p>
+                        <div class="example">
+                            <p class="pattern">12, 19, 26, 33, …</p>
+                            <p>
+                                Setiap angka bertambah 7. Berikutnya <b>40</b>.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Selisih bertingkat</h2>
+                        <p>Cari aturan angka, lalu gunakan untuk menemukan angka berikutnya.</p>
+                        <div class="example">
+                            <p class="pattern">2, 5, 10, 17, 26, …</p>
+                            <p>
+                                Selisih: +3, +5, +7, +9. Selisih berikutnya +11. Hasil <b>37</b>.
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="2-0"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Operasi bergantian</h2>
+                        <p>Cari aturan angka, lalu gunakan untuk menemukan angka berikutnya.</p>
+                        <div class="example">
+                            <p class="pattern">4, 8, 7, 14, 13, 26, …</p>
+                            <p>
+                                Aturannya ×2, −1, ×2, −1, dan seterusnya. Hasil berikutnya <b>25</b>.
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="2-1"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Pola pangkat</h2>
+                        <p>Cari aturan angka, lalu gunakan untuk menemukan angka berikutnya.</p>
+                        <div class="example">
+                            <p class="pattern">1, 8, 27, 64, …</p>
+                            <p>
+                                1×1×1, 2×2×2, 3×3×3, 4×4×4. Berikutnya 5×5×5 = <b>125</b>. Kadang setiap hasil pangkat ditambah atau dikurangi angka tetap.
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="2-2"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Dua pola bergantian</h2>
+                        <p>Cari aturan angka, lalu gunakan untuk menemukan angka berikutnya.</p>
+                        <div class="example">
+                            <p class="pattern">3, 30, 6, 27, 12, 24, 24, …</p>
+                            <p>
+                                Posisi ganjil: 3, 6, 12, 24 (×2). Posisi genap: 30, 27, 24 (−3). Posisi berikutnya genap: <b>21</b>.
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="2-3"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Jumlah dua angka</h2>
+                        <p>Cari aturan angka, lalu gunakan untuk menemukan angka berikutnya.</p>
+                        <div class="example">
+                            <p class="pattern">2, 6, 8, 14, 22, …</p>
+                            <p>
+                                2 + 6 = 8; 6 + 8 = 14; 8 + 14 = 22. Berikutnya 14 + 22 = <b>36</b>.
+                            </p>
+                        </div>
+                        <div class="practice-slot" data-exercise="2-4"></div>
+                    </article>
+                </section>
+                <section class="lesson" id="lesson3" hidden>
+                    <article class="step" hidden>
+                        <h2>Cara mencari nilai tengah</h2>
+                        <p>Jumlahkan batas bawah dan batas atas, lalu bagi 2.</p>
+                        <div class="example">
+                            <p>Jika jumlahnya genap, langsung bagi 2.</p>
+                            <div class="formula">
+                                24 + 68 = 92<br>92 ÷ 2 = 46
+                            </div>
+                        </div>
+                        <p>Kalau jumlahnya ganjil, gunakan trik berikut. Kita memilih nilai tengah yang lebih besar agar hasilnya bulat.</p>
+                        <div class="example">
+                            <h3>Contoh: antara 38 dan 75</h3>
+                            <p>
+                                <b>1. Jumlahkan kedua angka.</b>
+                            </p>
+                            <div class="formula">38 + 75 = 113</div>
+                            <p>
+                                <b>2. Pisahkan angka satuan 3.</b> Ganti sementara dengan 0, lalu bagi 2.
+                            </p>
+                            <div class="formula">
+                                113 → 110<br>110 ÷ 2 = 55
+                            </div>
+                            <p>
+                                <b>3. Susun angka 1 sampai 3.</b> Pilih angka paling tengah.
+                            </p>
+                            <div class="digits" aria-label="1, 2 (nilai tengah), 3">
+                                <span>1</span>
+                                <span style="background:#176c67;color:white;border-color:#176c67">2</span>
+                                <span>3</span>
+                            </div>
+                            <p>
+                                <b>4. Tambahkan angka tengah tadi ke 55.</b>
+                            </p>
+                            <div class="formula">55 + 2 = 57</div>
+                            <p>
+                                Jadi, nilai tengah yang kita pilih adalah <b>57</b>.
+                            </p>
+                        </div>
+                        <p class="small">Jumlah 113 sebenarnya jika dibagi 2 adalah 56,5. Dalam Binary Search, 56 dan 57 sama-sama boleh digunakan. Trik ini memilih 57.</p>
+                        <div class="practice-slot" data-exercise="3-0"></div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Cara mencari angka</h2>
+                        <p>Binary Search mempersempit rentang angka terurut dengan memilih nilai tengah.</p>
+                        <ol class="steps">
+                            <li>Tentukan batas bawah dan batas atas.</li>
+                            <li>Hitung nilai tengah: (bawah + atas) ÷ 2. Jika hasilnya pecahan, gunakan trik tadi untuk memilih bilangan bulat yang lebih besar. Bilangan bulat terdekat yang lebih kecil juga boleh.</li>
+                            <li>Jika angka rahasia lebih besar, batas bawah = tebakan + 1.</li>
+                            <li>Jika angka rahasia lebih kecil, batas atas = tebakan − 1.</li>
+                            <li>Ulangi sampai menemukan angka yang benar.</li>
+                        </ol>
+                        <div class="example">
+                            <h3>Contoh pencarian</h3>
+                            <p>Angka rahasia 20, rentang 1–30.</p>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Rentang</th>
+                                        <th>Tengah</th>
+                                        <th>Petunjuk</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1–30</td>
+                                        <td>16</td>
+                                        <td>Lebih besar</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17–30</td>
+                                        <td>24</td>
+                                        <td>Lebih kecil</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17–23</td>
+                                        <td>20</td>
+                                        <td>Benar</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="tip">Rentang 1–1500 dapat diselesaikan dalam paling banyak 11 tebakan jika memakai cara ini.</p>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Ayo cari angka!</h2>
+                        <p>Hitung sendiri angka tengah, lalu masukkan tebakanmu.</p>
+                        <div class="practice">
+                            <h3>Coba cari angka rahasia</h3>
+                            <div class="searchpanel">
+                                <p class="small">Latihan acak • rentang 1–200</p>
+                                <div class="range">
+                                    <span id="lo">1</span>
+                                    <span class="small">sampai</span>
+                                    <span id="hi">200</span>
+                                </div>
+                                <div class="rangebar">
+                                    <i id="rangefill"></i>
+                                </div>
+                                <form class="inputrow" id="searchForm">
+                                    <input aria-label="Tebakan angka" autocomplete="off" id="guess" inputmode="numeric" placeholder="Nilai tengah" type="text"/>
+                                    <button class="btn" id="guessBtn">Tebak</button>
+                                </form>
+                                <div class="feedback" id="searchFeedback" role="status">Hitung nilai tengah sendiri.</div>
+                                <div class="searchlog">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Rentang</th>
+                                                <th>Tebakan</th>
+                                                <th>Hasil</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="searchRows"></tbody>
+                                    </table>
+                                </div>
+                                <button class="btn alt" id="newSearch">Angka baru</button>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <section class="lesson" id="lesson4" hidden>
+                    <article class="step" hidden>
+                        <h2>Pola berulang</h2>
+                        <p>Grid adalah susunan baris dan kolom. Cari kelompok angka yang terus berulang. Titik awal bisa bergeser.</p>
+                        <div class="example">
+                            <div class="digits">
+                                <span>1</span>
+                                <span>0</span>
+                                <span>0</span>
+                                <span>1</span>
+                                <span>1</span>
+                                <span>0</span>
+                            </div>
+                            <div class="down">↓</div>
+                            <div class="digits">
+                                <span>0</span>
+                                <span>0</span>
+                                <span>1</span>
+                                <span>1</span>
+                                <span>0</span>
+                                <span>0</span>
+                            </div>
+                            <p>Baris berikutnya bergeser satu posisi ke kiri.</p>
+                        </div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Pola kebalikan</h2>
+                        <p>Ubah setiap 0 menjadi 1, dan setiap 1 menjadi 0.</p>
+                        <div class="example">
+                            <div class="digits">
+                                <span>0</span>
+                                <span>1</span>
+                                <span>0</span>
+                                <span>1</span>
+                                <span>1</span>
+                                <span>0</span>
+                            </div>
+                            <div class="down">↓</div>
+                            <div class="digits">
+                                <span>1</span>
+                                <span>0</span>
+                                <span>1</span>
+                                <span>0</span>
+                                <span>0</span>
+                                <span>1</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Pola cermin</h2>
+                        <p>Baca digit dari kanan ke kiri, seperti melihat bayangan dalam cermin.</p>
+                        <div class="example">
+                            <div class="digits">
+                                <span>0</span>
+                                <span>1</span>
+                                <span>1</span>
+                            </div>
+                            <div class="down">↓</div>
+                            <div class="digits">
+                                <span>1</span>
+                                <span>1</span>
+                                <span>0</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Geser melingkar</h2>
+                        <p>Geser semua digit. Angka yang keluar di ujung kanan pindah ke ujung kiri.</p>
+                        <div class="example">
+                            <div class="digits">
+                                <span>1</span>
+                                <span>0</span>
+                                <span>1</span>
+                                <span>1</span>
+                                <span>0</span>
+                                <span>0</span>
+                            </div>
+                            <div class="down">↓</div>
+                            <div class="digits">
+                                <span>0</span>
+                                <span>0</span>
+                                <span>1</span>
+                                <span>0</span>
+                                <span>1</span>
+                                <span>1</span>
+                            </div>
+                            <p>Contoh geser dua kotak ke kanan.</p>
+                        </div>
+                    </article>
+                    <article class="step" hidden>
+                        <h2>Temukan digit yang salah</h2>
+                        <p>Bandingkan satu baris atau kolom pada satu waktu. Semua kotak berwarna sama.</p>
+                        <div class="practice">
+                            <h3>Latihan menemukan digit salah</h3>
+                            <div class="grid-controls">
+                                <select aria-label="Jenis pola" id="gridType">
+                                    <option value="0">Pola berulang dan bergeser</option>
+                                    <option value="1">Pola kebalikan</option>
+                                    <option value="2">Pola cermin</option>
+                                    <option value="3">Pola geser melingkar</option>
+                                </select>
+                                <button class="btn alt" id="newGrid">Ulangi</button>
+                            </div>
+                            <p id="gridRule" style="margin-top:12px"></p>
+                            <div aria-label="Grid latihan" class="grid" id="grid"></div>
+                            <p class="small" id="gridChoice">Ketuk satu digit yang salah.</p>
+                            <button class="btn" disabled="" id="checkGrid">Periksa pilihan</button>
+                            <div class="feedback" id="gridFeedback" role="status"></div>
+                        </div>
+                    </article>
+                </section>
+                <div class="footer-nav">
+                    <button class="btn alt" id="prev">Kembali</button>
+                    <button class="btn" id="next">Lanjut</button>
+                </div>
+                <p class="save-status" id="saved" role="status">Belajar bebas · Tanpa batas waktu</p>
+            </div>
+            <div hidden>
+                <div id="practice0"></div>
+                <div id="practice1"></div>
+                <div id="practice2"></div>
+                <div id="practice3"></div>
+            </div>
+        </main>
+        <script>
+            'use strict';
+            const $ = id => document.getElementById(id)
+              , names = ['Bilangan biner', 'Caesar cipher', 'Pola bilangan', 'Binary Search', 'Pola grid']
+              , KEY = 'coding-vii-study-v1';
+            let state = {
+                tab: 0,
+                answers: {}
+            };
+            try {
+                const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+                if (s && Number.isInteger(s.tab) && s.tab >= 0 && s.tab < 5 && s.answers && typeof s.answers === 'object')
+                    state = s
+            } catch {}
+            function save() {
+                try {
+                    localStorage.setItem(KEY, JSON.stringify(state));
+                    $('saved').textContent = 'Tersimpan di perangkat'
+                } catch {
+                    $('saved').textContent = 'Penyimpanan tidak tersedia'
+                }
+            }
+            const exercises = [[['Ubah 111001 menjadi desimal.', '57', '32 + 16 + 8 + 1 = 57.', 'number'], ['Ubah desimal 82 menjadi biner.', '1010010', '82 = 64 + 16 + 2, jadi 1010010.', 'binary'], ['Hitung 10110 + 10011 dalam biner.', '101001', '22 + 19 = 41, yaitu 101001.', 'binary'], ['Hitung 10001 × 10011 dalam biner.', '101000011', '17 × 19 = 323, yaitu 101000011.', 'binary'], ['Tambahkan satu pada bilangan biner 110011.', '110100', '51 + 1 = 52, yaitu 110100.', 'binary'], ['Berapa nilai tempat digit paling kiri pada 1001011?', '64', 'Posisi ketujuh dari kanan bernilai 64.', 'number']], [['Enkripsi PENA dengan geser maju 4.', 'TIRE', 'P→T, E→I, N→R, A→E.', 'word'], ['Dekripsi WZRFM. Sandi dibuat dengan geser maju 5.', 'RUMAH', 'W→R, Z→U, R→M, F→A, M→H.', 'word'], ['Enkripsi ZONA dengan geser mundur 3.', 'WLKX', 'Z→W, O→L, N→K, A→X.', 'word']], [['6, 12, 20, 30, 42, …', '56', 'Selisih +6, +8, +10, +12, lalu +14.', 'number'], ['7, 14, 11, 22, 19, 38, …', '35', 'Operasi bergantian ×2 dan −3.', 'number'], ['3, 10, 29, 66, 127, …', '218', 'Pangkat tiga ditambah 2: 6×6×6 + 2 = 218.', 'number'], ['5, 40, 10, 36, 20, 32, 40, …', '28', 'Posisi genap berkurang 4, posisi ganjil dikali 2.', 'number'], ['3, 5, 8, 13, 21, …', '34', 'Jumlahkan dua angka terakhir: 13 + 21.', 'number']], [["Cari nilai tengah antara 46 dan 81 menggunakan trik tadi.", '64', '46 + 81 = 127. Pisahkan 7: 120 ÷ 2 = 60. Susun 1, 2, 3, 4, 5, 6, 7; angka tengahnya 4. Jadi 60 + 4 = 64.', 'number']]];
+            function normal(v, kind) {
+                v = v.trim().toUpperCase();
+                if (kind === 'number')
+                    return /^\d+$/.test(v) ? String(Number(v)) : v;
+                if (kind === 'binary')
+                    return /^[01]+$/.test(v) ? v.replace(/^0+(?=.)/, '') : v;
+                return v
+            }
+            exercises.forEach( (group, g) => group.forEach( ([q,a,reason,kind], i) => {
+                const id = g + '-' + i
+                  , form = document.createElement('form');
+                form.className = 'exercise';
+                const label = document.createElement('label');
+                label.htmlFor = 'a' + id;
+                label.textContent = q;
+                const row = document.createElement('div');
+                row.className = 'inputrow';
+                const input = document.createElement('input');
+                input.id = 'a' + id;
+                input.autocomplete = 'off';
+                input.spellcheck = false;
+                input.inputMode = kind === 'word' ? 'text' : 'numeric';
+                input.placeholder = 'Tulis jawaban';
+                input.value = typeof state.answers[id] === 'string' ? state.answers[id] : '';
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.textContent = 'Periksa';
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback';
+                feedback.setAttribute('role', 'status');
+                input.oninput = () => {
+                    state.answers[id] = input.value;
+                    save();
+                    feedback.textContent = '';
+                    feedback.className = 'feedback'
+                }
+                ;
+                form.onsubmit = e => {
+                    e.preventDefault();
+                    const v = normal(input.value, kind);
+                    const ok = v === a;
+                    feedback.className = 'feedback ' + (ok ? 'good' : 'bad');
+                    feedback.textContent = !v ? 'Isi jawaban terlebih dahulu.' : ok ? 'Benar! ' + reason : 'Belum tepat. Coba hitung lagi.';
+                    if (v && !ok) {
+                        const d = document.createElement('details')
+                          , s = document.createElement('summary');
+                        s.textContent = 'Lihat pembahasan';
+                        d.append(s, document.createTextNode(reason));
+                        feedback.append(d)
+                    }
+                }
+                ;
+                row.append(input, btn);
+                form.append(label, row, feedback);
+                $('practice' + g).append(form)
+            }
+            ));
+            for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+                const el = document.createElement('span');
+                el.textContent = c;
+                $('alphabet').append(el)
+            }
+            let target, lo, hi, done, guessCount, midCount;
+            function searchReset() {
+                target = 1 + Math.floor(Math.random() * 200);
+                lo = 1;
+                hi = 200;
+                done = false;
+                guessCount = midCount = 0;
+                $('searchRows').replaceChildren();
+                $('guess').value = '';
+                $('guess').disabled = $('guessBtn').disabled = false;
+                $('searchFeedback').className = 'feedback';
+                $('searchFeedback').textContent = 'Hitung nilai tengah sendiri.';
+                searchRender()
+            }
+            function searchRender() {
+                $('lo').textContent = lo;
+                $('hi').textContent = hi;
+                $('rangefill').style.left = ((lo - 1) / 200 * 100) + '%';
+                $('rangefill').style.width = ((hi - lo + 1) / 200 * 100) + '%'
+            }
+            $('searchForm').onsubmit = e => {
+                e.preventDefault();
+                if (done)
+                    return;
+                const raw = $('guess').value.trim()
+                  , n = Number(raw)
+                  , f = $('searchFeedback');
+                if (!/^\d+$/.test(raw) || n < lo || n > hi) {
+                    f.className = 'feedback bad';
+                    f.textContent = 'Masukkan angka bulat di dalam rentang.';
+                    return
+                }
+                const mid = (lo + hi) / 2
+                  , isMid = n === Math.floor(mid) || n === Math.ceil(mid);
+                guessCount++;
+                if (isMid)
+                    midCount++;
+                const tr = document.createElement('tr')
+                  , result = n === target ? 'Benar' : n < target ? 'Lebih besar' : 'Lebih kecil';
+                [lo + '–' + hi, n, result].forEach(v => {
+                    const td = document.createElement('td');
+                    td.textContent = v;
+                    tr.append(td)
+                }
+                );
+                $('searchRows').append(tr);
+                if (n === target) {
+                    lo = hi = n;
+                    done = true;
+                    $('guess').disabled = $('guessBtn').disabled = true;
+                    f.className = 'feedback good';
+                    f.textContent = 'Benar! Angka ' + n + ' ditemukan dalam ' + guessCount + ' tebakan. ' + midCount + ' tebakan menggunakan nilai tengah.'
+                } else {
+                    if (n < target)
+                        lo = n + 1;
+                    else
+                        hi = n - 1;
+                    f.className = 'feedback ' + (isMid ? '' : 'bad');
+                    f.textContent = 'Angka rahasia ' + result.toLowerCase() + ' dari ' + n + '. ' + (isMid ? 'Bagus, lanjutkan.' : 'Tebakan tadi bukan nilai tengah. Coba gunakan nilai tengah berikutnya.')
+                }
+                $('guess').value = '';
+                searchRender()
+            }
+            ;
+            $('newSearch').onclick = searchReset;
+            searchReset();
+            const gridRules = ['Pola 1, 0, 0, 1 berulang. Titik awal bergeser satu posisi ke kiri setiap baris.', 'Baris ganjil benar. Baris genap harus berisi digit kebalikan baris tepat di atasnya.', 'Tiga kolom kiri benar. Tiga kolom kanan harus menjadi bayangan cerminnya.', 'Tiga baris atas benar. Tiga baris bawah mengulang baris atas dengan pergeseran dua kotak ke kanan secara melingkar.'];
+            let cells = []
+              , wrong = -1
+              , picked = -1;
+            function gridReset() {
+                const k = Number($('gridType').value)
+                  , motif = [1, 0, 0, 1]
+                  , base = [[1, 0, 0, 1, 1, 0], [0, 1, 1, 0, 1, 1], [1, 1, 0, 0, 1, 0]]
+                  , left = [[1, 0, 1], [0, 1, 1], [1, 1, 0], [0, 0, 1], [1, 0, 0], [0, 1, 0]];
+                cells = Array.from({
+                    length: 36
+                }, (_, i) => {
+                    const r = Math.floor(i / 6)
+                      , c = i % 6;
+                    return k === 0 ? motif[(c + r) % 4] : k === 1 ? r % 2 ? 1 - base[Math.floor(r / 2)][c] : base[Math.floor(r / 2)][c] : k === 2 ? left[r][Math.min(c, 5 - c)] : r < 3 ? base[r][c] : base[r - 3][(c + 4) % 6]
+                }
+                );
+                const candidates = Array.from({
+                    length: 36
+                }, (_, i) => i).filter(i => k === 0 || k === 1 && Math.floor(i / 6) % 2 === 1 || k === 2 && i % 6 >= 3 || k === 3 && i >= 18);
+                wrong = candidates[Math.floor(Math.random() * candidates.length)];
+                cells[wrong] = 1 - cells[wrong];
+                picked = -1;
+                $('gridRule').textContent = gridRules[k];
+                $('grid').replaceChildren();
+                cells.forEach( (v, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = v;
+                    b.setAttribute('aria-label', `Baris ${Math.floor(i / 6) + 1}, kolom ${i % 6 + 1}, digit ${v}`);
+                    b.setAttribute('aria-pressed', 'false');
+                    b.onclick = () => {
+                        picked = i;
+                        [...$('grid').children].forEach( (el, j) => {
+                            el.classList.toggle('chosen', j === i);
+                            el.setAttribute('aria-pressed', String(j === i))
+                        }
+                        );
+                        $('gridChoice').textContent = `Pilihan: baris ${Math.floor(i / 6) + 1}, kolom ${i % 6 + 1}`;
+                        $('gridFeedback').textContent = '';
+                        $('checkGrid').disabled = false
+                    }
+                    ;
+                    $('grid').append(b)
+                }
+                );
+                $('gridChoice').textContent = 'Ketuk satu digit yang salah.';
+                $('gridFeedback').textContent = '';
+                $('checkGrid').disabled = true
+            }
+            $('gridType').onchange = gridReset;
+            $('newGrid').onclick = gridReset;
+            $('checkGrid').onclick = () => {
+                const ok = picked === wrong
+                  , f = $('gridFeedback');
+                f.className = 'feedback ' + (ok ? 'good' : 'bad');
+                f.textContent = ok ? 'Benar! Digit tersebut seharusnya ' + (1 - cells[wrong]) + '.' : 'Belum tepat. Bandingkan lagi dengan aturan pola.'
+            }
+            ;
+            gridReset();
+
+            const icons = ['01', 'AZ', '123', '?', '▦'];
+            const descriptions = ['Belajar angka 0 dan 1', 'Bermain dengan sandi huruf', 'Tebak angka selanjutnya', 'Temukan angka rahasia', 'Cari satu digit yang salah'];
+            let active = -1
+              , stepIndex = 0;
+            function initLessons() {
+                if (!state.pages || typeof state.pages !== 'object')
+                    state.pages = {};
+                if (!state.visited || typeof state.visited !== 'object')
+                    state.visited = {};
+                if (!state.midpointLessonV1) {
+                    const old = state.visited[3] || {};
+                    state.visited[3] = {};
+                    for (const i of [0, 1])
+                        if (old[i])
+                            state.visited[3][i + 1] = true;
+                    state.pages[3] = 0;
+                    state.midpointLessonV1 = true;
+                    save();
+                }
+                document.querySelectorAll('.practice-slot').forEach(slot => {
+                    const input = $('a' + slot.dataset.exercise);
+                    if (input) {
+                        const title = document.createElement('h3');
+                        title.textContent = 'Giliran kamu!';
+                        slot.append(title, input.closest('form'));
+                    }
+                }
+                );
+                names.forEach( (name, i) => {
+                    const b = document.createElement('button');
+                    b.className = 'topic';
+                    b.type = 'button';
+                    b.innerHTML = `<span class="topic-icon tone${i}">${icons[i]}</span><span class="topic-text"><strong>${name}</strong><small>${descriptions[i]}</small><span class="topic-status" id="progress${i}"></span></span><span class="arrow" aria-hidden="true">›</span>`;
+                    b.onclick = () => openLesson(i);
+                    $('nav').append(b)
+                }
+                );
+                $('homeBtn').onclick = goHome;
+                $('prev').onclick = () => {
+                    if (stepIndex > 0)
+                        renderStep(stepIndex - 1);
+                    else
+                        goHome()
+                }
+                ;
+                $('next').onclick = () => {
+                    const total = $('lesson' + active).querySelectorAll('.step').length;
+                    if (stepIndex + 1 < total)
+                        renderStep(stepIndex + 1);
+                    else
+                        goHome()
+                }
+                ;
+                goHome(false);
+            }
+            function goHome(scroll=true) {
+                active = -1;
+                $('home').hidden = false;
+                $('reader').hidden = true;
+                $('homeBtn').hidden = true;
+                names.forEach( (_, i) => {
+                    const count = $('lesson' + i).querySelectorAll('.step').length;
+                    const seen = Object.keys(state.visited[i] || {}).length;
+                    $('progress' + i).textContent = seen ? `${Math.min(seen, count)} dari ${count} bagian dipelajari` : `${count} bagian singkat`
+                }
+                );
+                if (scroll)
+                    window.scrollTo(0, 0)
+            }
+            function openLesson(i) {
+                active = i;
+                state.tab = i;
+                $('home').hidden = true;
+                $('reader').hidden = false;
+                $('homeBtn').hidden = false;
+                names.forEach( (_, j) => $('lesson' + j).hidden = j !== i);
+                $('topicName').textContent = names[i];
+                const n = Number(state.pages[i] || 0);
+                renderStep(Number.isInteger(n) ? n : 0);
+            }
+            function renderStep(i) {
+                const steps = [...$('lesson' + active).querySelectorAll('.step')];
+                stepIndex = Math.max(0, Math.min(i, steps.length - 1));
+                steps.forEach( (p, j) => p.hidden = j !== stepIndex);
+                state.pages[active] = stepIndex;
+                if (!state.visited[active])
+                    state.visited[active] = {};
+                state.visited[active][stepIndex] = true;
+                $('pageCount').textContent = `Bagian ${stepIndex + 1} dari ${steps.length}`;
+                $('progressFill').style.width = ((stepIndex + 1) / steps.length * 100) + '%';
+                $('prev').textContent = stepIndex === 0 ? '‹ Daftar materi' : '‹ Kembali';
+                $('next').textContent = stepIndex + 1 === steps.length ? 'Selesai ✓' : 'Lanjut ›';
+                save();
+                window.scrollTo(0, 0);
+            }
+
+            initLessons();
+        </script>
+    </body>
+</html>
